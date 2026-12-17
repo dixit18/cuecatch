@@ -131,7 +131,17 @@ async function start() {
   if ($("sound").checked) {
     try {
       ctx ??= new AudioContext();
-      await ctx.resume();
+      let timeout;
+      try {
+        await Promise.race([
+          ctx.resume(),
+          new Promise((_, reject) => {
+            timeout = setTimeout(() => reject(new Error("Audio unavailable")), 1800);
+          }),
+        ]);
+      } finally {
+        clearTimeout(timeout);
+      }
       if (id !== serial) return;
       bus = ctx.createGain();
       bus.connect(ctx.destination);
@@ -175,11 +185,17 @@ function play() {
     start();
   }
 }
-tap.onclick = (e) => {
-  if (!e.detail) play();
-};
+// Start on a completed click so swiping over the button doesn't start audio.
+// For an active round, score at contact and ignore the following click.
+let scoredOnContact = false;
 tap.onpointerdown = (e) => {
-  if (e.isPrimary && e.button === 0) play();
+  if (!e.isPrimary || e.button !== 0) return;
+  scoredOnContact = Boolean(round);
+  if (scoredOnContact) play();
+};
+tap.onclick = (e) => {
+  if (!e.detail || !scoredOnContact) play();
+  scoredOnContact = false;
 };
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") cancel();
