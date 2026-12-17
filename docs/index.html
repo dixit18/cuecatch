@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cuecatch — Count bars of rest and time your entrance</title>
+    <meta
+      name="description"
+      content="Practice counting rests in 4/4. Follow a four-beat count-in, count two, four or eight empty bars and tap the next downbeat in this free rhythm game."
+    />
+    <link rel="canonical" href="https://dixit18.github.io/cuecatch/" />
+    <meta
+      property="og:image"
+      content="https://dixit18.github.io/cuecatch/share.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Cuecatch rhythm game with a two-bar rest at 120 BPM"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Cuecatch",
+        "url": "https://dixit18.github.io/cuecatch/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="play.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong><i>◒</i> Cuecatch</strong
+      ><a href="../rally-arcade/">Rally Arcade ↗</a>
+    </header>
+    <main>
+      <h1>Catch the <em>one.</em></h1>
+      <p>Count the rests. Tap the first beat back.</p>
+      <section>
+        <div class="stage">
+          <div class="row">
+            <span id="status">READY</span><span id="streak">0 in a row</span>
+          </div>
+          <div id="wave" aria-hidden="true"></div>
+          <div class="readout" role="status">
+            <b id="cue">2 bars</b>
+            <div id="hint">4 beats in · 8 beats of rest</div>
+          </div>
+          <button id="tap">Start count-in</button>
+        </div>
+        <aside>
+          <h2>Practice setup</h2>
+          <fieldset>
+            <legend>Bars of rest</legend>
+            <div class="row" id="sizes">
+              <button aria-pressed="true">2</button
+              ><button aria-pressed="false">4</button
+              ><button aria-pressed="false">8</button>
+            </div>
+          </fieldset>
+          <label for="tempo" class="row"
+            >Tempo <output id="speed">120 BPM</output></label
+          ><input
+            type="range"
+            id="tempo"
+            min="60"
+            max="160"
+            step="5"
+            value="120"
+          />
+          <label class="row"
+            >Click track<input type="checkbox" checked id="sound"
+          /></label>
+          <button id="stop" disabled>Cancel round</button
+          ><small id="best">Best streak · 0</small>
+        </aside>
+      </section>
+      <article class="usage-guide">
+        <h2>How to count a two-bar rest</h2>
+        <p>
+          Listen to the four count-in beats. When the numbers disappear, count
+          “one, two, three, four” then “two, two, three, four.” Tap or press
+          Space on the next “one.” The pulse stays steady without marking bar
+          lines.
+        </p>
+        <p>
+          A tap within 120 milliseconds earns a streak point. Timing is
+          approximate and wireless audio can add delay. Turn off the click for
+          visual practice. Your best streak stays in this browser when storage
+          is available.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
